@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+
+ body {
+    background-color: #f4f7f6;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    margin: 0;
+}
+
+div {
+    background: white;
+    padding: 2rem;
+    border-radius: 12px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+    width: 100%;
+    max-width: 400px;
+}
+
+h1 {
+    color: #333;
+    text-align: center;
+    margin-bottom: 1.5rem;
+}
+
+#taskinput {
+    width: 70%;
+    padding: 10px;
+    border: 2px solid #ddd;
+    border-radius: 6px;
+    outline: none;
+    transition: border-color 0.3s;
+}
+
+#taskinput:focus {
+    border-color: #4facfe;
+}
+
+#addbtn {
+    padding: 10px 15px;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: bold;
+    transition: transform 0.2s;
+}
+
+#addbtn:hover {
+    transform: scale(1.05);
+}
+
+ul {
+    list-style: none;
+    padding: 0;
+    margin-top: 2rem;
+}
+
+li {
+    background: #fff;
+    border-bottom: 1px solid #eee;
+    padding: 12px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    transition: background 0.2s;
+}
+
+li:hover {
+    background: #f9f9f9;
+}
+
+li span {
+    color: #555;
+    font-size: 1.1rem;
+}
+
+.del-btn {
+    background-color: #ff4d4d;
+    color: white;
+    border: none;
+    padding: 5px 10px;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 0.8rem;
+    transition: opacity 0.2s;
+}
+
+.del-btn:hover {
+    opacity: 0.8;
+}
+
+    </style>
+</head>
+<body>
+    
+    <div>
+        <h1>To Do App</h1>
+        <input type="text" name="" id="taskinput">
+        <button id="addbtn">Add Task</button>
+
+        <ul id="tasklist">
+
+        </ul>
+    </div>
+
+
+
+
+
+    <script>
+
+    let addBtn = document.getElementById("addbtn");
+    let taskInput = document.getElementById("taskinput");
+    let taskList = document.getElementById("tasklist");
+
+    let savedTasks = JSON.parse(localStorage.getItem("MyTasks")) || [];
+
+    for( let i = 0 ; i < savedTasks.length ; i++){
+
+    renderTask(savedTasks[i]);
+        
+    }
+
+    addBtn.addEventListener("click" , function(){
+
+    let value = taskInput.value;
+
+    if( value !== "" ){
+   
+        renderTask(value);
+        
+        savedTasks.push(value);
+
+        localStorage.setItem("MyTasks" , JSON.stringify(savedTasks));
+
+        taskInput.value = "";
+
+    }
+    });
+
+    function renderTask(a) {
+
+    let li = document.createElement("li");
+    
+    li.innerHTML = `<span>${a}</span> <button class="del-btn">Delete</button>`;
+
+    let delBtn = li.querySelector(".del-btn");
+    delBtn.addEventListener("click" , function() {
+
+    li.remove();
+
+    let index = savedTasks.indexOf(a);
+    if( index > -1) {
+
+    savedTasks.splice(index , 1)
+
+    localStorage.setItem("MyTasks" , JSON.stringify(savedTasks));
+
+    }
+
+    });
+
+    taskList.appendChild(li)
+
+    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    </script>
+</body>
+</html>
